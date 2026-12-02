@@ -327,7 +327,7 @@ export default function PatternProductPage({ params }) {
           <div style={{ borderTop: '1px solid #2D2D2D15', paddingTop: 24 }}>
             {/* Only the Rectangle Method offers a choice of how to sew it, so
                 this block appears only where the data provides one. */}
-            {pattern.waysToSew && <InfoBlock title="Two ways to sew" items={pattern.waysToSew} />}
+            {pattern.waysToSew && <InfoBlock title="Two ways to sew" copy={pattern.waysToSew} />}
             <InfoBlock title="What's included" items={pattern.included} />
             {/* A draft can exist before its size range does; an empty heading
                 would read as "no sizes" rather than "not written yet". */}
