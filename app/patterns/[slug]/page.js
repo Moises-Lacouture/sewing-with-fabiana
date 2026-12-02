@@ -111,6 +111,7 @@ export default function PatternProductPage({ params }) {
   // What a draft still needs before it can launch, shown in its banner.
   const missing = [
     photos.length === 0 && 'photos',
+    !pattern.sizes && 'sizes',
     !pattern.priceValue && 'price',
     !pattern.checkoutUrl && 'checkout link',
   ].filter(Boolean);
@@ -324,8 +325,13 @@ export default function PatternProductPage({ params }) {
           )}
 
           <div style={{ borderTop: '1px solid #2D2D2D15', paddingTop: 24 }}>
+            {/* Only the Rectangle Method offers a choice of how to sew it, so
+                this block appears only where the data provides one. */}
+            {pattern.waysToSew && <InfoBlock title="Two ways to sew" copy={pattern.waysToSew} />}
             <InfoBlock title="What's included" items={pattern.included} />
-            <InfoBlock title="Sizes" copy={pattern.sizes} />
+            {/* A draft can exist before its size range does; an empty heading
+                would read as "no sizes" rather than "not written yet". */}
+            {pattern.sizes && <InfoBlock title="Sizes" copy={pattern.sizes} />}
             <InfoBlock title="Please note" items={pattern.please} />
           </div>
         </div>
